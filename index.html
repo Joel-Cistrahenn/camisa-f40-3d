@@ -102,8 +102,8 @@ ovTex.colorSpace=THREE.SRGBColorSpace;
 ovScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:ovTex,transparent:true,depthTest:false,toneMapped:false})));
 function drawWM(){const d=Math.min(devicePixelRatio,2),w=innerWidth*d,h=innerHeight*d;ovCanvas.width=w;ovCanvas.height=h;
  const g=ovCanvas.getContext('2d');g.clearRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.rotate(-0.42);
- g.font=`600 ${15*d}px -apple-system,Helvetica,Arial,sans-serif`;g.textAlign='center';g.fillStyle='rgba(255,255,255,0.13)';
- const sx=170*d,sy=70*d,R=Math.hypot(w,h);
+ g.font=`600 ${15*d}px -apple-system,Helvetica,Arial,sans-serif`;g.textAlign='center';g.fillStyle='rgba(255,255,255,0.22)';
+ const sx=130*d,sy=56*d,R=Math.hypot(w,h);
  for(let y=-R;y<R;y+=sy)for(let x=-R;x<R;x+=sx)g.fillText('Joel Cistrahenn',x+((Math.round(y/sy))%2?sx/2:0),y);
  
  g.restore();g.font=`700 ${13*d}px -apple-system,Helvetica,Arial,sans-serif`;g.textAlign='center';g.fillStyle='rgba(255,255,255,0.55)';
