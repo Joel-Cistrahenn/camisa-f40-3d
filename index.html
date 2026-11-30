@@ -33,7 +33,7 @@ header h1{margin:4px 0 0;font-size:22px;font-weight:650;letter-spacing:-.01em}
 </style></head><body>
 <div id="load"><div>Carregando a camisa<i><u id="pg"></u></i></div></div>
 <header><small>Prévia 3D</small><h1>Camisa Ferrari F40</h1></header>
-<div id="cr">Modelo 3D: <a href="https://sketchfab.com/3d-models/t-shirt-c1a3e5eb9b5445f4b7d4be82f1127eba" target="_blank" rel="noopener">funlab117</a> · CC-BY 4.0<br>v3</div>
+<div id="cr">Modelo 3D: <a href="https://sketchfab.com/3d-models/t-shirt-c1a3e5eb9b5445f4b7d4be82f1127eba" target="_blank" rel="noopener">funlab117</a> · CC-BY 4.0<br>v4</div>
 <div id="hint">Arraste para girar · use dois dedos para aproximar</div>
 <div id="bar">
  <div class="seg">
@@ -101,14 +101,14 @@ const ovCanvas=document.createElement('canvas'), ovTex=new THREE.CanvasTexture(o
 ovTex.colorSpace=THREE.SRGBColorSpace;
 ovScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:ovTex,transparent:true,depthTest:false,toneMapped:false})));
 function drawWM(){const d=Math.min(devicePixelRatio,2),w=innerWidth*d,h=innerHeight*d;ovCanvas.width=w;ovCanvas.height=h;
- const g=ovCanvas.getContext('2d');g.clearRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.rotate(-0.42);
- g.font=`600 ${15*d}px -apple-system,Helvetica,Arial,sans-serif`;g.textAlign='center';g.fillStyle='rgba(255,255,255,0.22)';
+ const g=ovCanvas.getContext('2d');g.fillStyle='#16171b';g.fillRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.rotate(-0.42);
+ g.font=`600 ${15*d}px -apple-system,Helvetica,Arial,sans-serif`;g.textAlign='center';g.fillStyle='rgba(255,255,255,0.16)';
  const sx=130*d,sy=56*d,R=Math.hypot(w,h);
  for(let y=-R;y<R;y+=sy)for(let x=-R;x<R;x+=sx)g.fillText('Joel Cistrahenn',x+((Math.round(y/sy))%2?sx/2:0),y);
  
  g.restore();g.font=`700 ${13*d}px -apple-system,Helvetica,Arial,sans-serif`;g.textAlign='center';g.fillStyle='rgba(255,255,255,0.55)';
- g.fillText('© Joel Cistrahenn · prévia confidencial',w/2,h*0.73);ovTex.needsUpdate=true;}
-drawWM(); r.autoClear=false;
+ ovTex.needsUpdate=true;}
+drawWM(); scene.background=ovTex;
 function setOpt(o){for(const [n,[m,k]] of Object.entries(meshes)){m.material.map=tex(`${o}/${k}.png`);m.material.needsUpdate=true;}
  document.querySelectorAll('button[data-o]').forEach(b=>b.classList.toggle('on',b.dataset.o===o));}
 document.querySelectorAll('button[data-o]').forEach(b=>b.onclick=()=>setOpt(b.dataset.o));
@@ -129,7 +129,7 @@ window.ctl=ctl;window.cam=cam;
   const a=tw.from.clone().normalize(),b=tw.to.clone().normalize(),len=tw.from.length()+(tw.to.length()-tw.from.length())*e;
   const qa=new THREE.Quaternion().setFromUnitVectors(a,b),qi=new THREE.Quaternion().slerp(qa,e);
   cam.position.copy(a.applyQuaternion(qi).multiplyScalar(len)).add(ctl.target);if(t>=1)tw=null;}
- ctl.update();r.clear();r.render(scene,cam);r.clearDepth();r.render(ovScene,ovCam)})();
+ ctl.update();r.clear();r.render(scene,cam)})();
 </script>
 <script>['contextmenu','dragstart','selectstart'].forEach(e=>addEventListener(e,x=>x.preventDefault()));addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&/^[spu]$/i.test(e.key))e.preventDefault();});</script><div id="shield" style="position:fixed;inset:0;z-index:9;background:#000;color:#fff;display:none;place-items:center;font:600 18px -apple-system,Helvetica,sans-serif;text-align:center;padding:24px">© Joel Cistrahenn<br><span style="font-weight:400;font-size:13px;opacity:.7">Prévia protegida. Toque para voltar.</span></div>
 <style>@media print{body *{display:none!important}body:after{content:"© Joel Cistrahenn — impressão bloqueada";display:block;font:20px sans-serif;padding:40px}}</style>
