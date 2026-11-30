@@ -71,10 +71,10 @@ function weave(){const c=document.createElement('canvas');c.width=c.height=128;c
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(40,40);return t;}
 const bump=weave(), loader=new THREE.TextureLoader();
 const fab=(o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:0xffffff,roughness:.88,sheen:.15,sheenRoughness:.8,sheenColor:new THREE.Color(0x802020),bumpMap:bump,bumpScale:.4,side:THREE.DoubleSide},o));
-const tex=(u)=>{const t=loader.load(u);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
+const tex=(u)=>{const t=loader.load(u+'?v=1796002104');t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
 const targets={Object_10:'tf',Object_14:'tb',Object_18:'tsl',Object_20:'tsr'};
 const meshes={}; let model;
-new GLTFLoader().load('t_shirt.glb',g=>{
+new GLTFLoader().load('t_shirt.glb?v=1796002104',g=>{
  model=g.scene; model.updateMatrixWorld(true);
  model.traverse(o=>{ if(!o.isMesh||o.userData.inner)return; o.castShadow=true; o.receiveShadow=false;
   if(o.name==='Object_11'||o.name==='Object_15'){o.visible=false;return;}
